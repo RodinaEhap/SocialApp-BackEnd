@@ -7,12 +7,16 @@ export class CommentController {
       if (!userId) {
         return res.status(401).json({ message: "Unauthorized!!!!!" });
       }
-      const { postId } = req.params;
-      const { content } = req.body;
+      const postId = req.params.postId || req.body.post_id || req.body.postId;
+      const { content, parent_id: parentId } = req.body;
+      if (!postId || !content) {
+        return res.status(400).json({ message: "post_id and content are required." });
+      }
       const result = await commentService.createComment(
         userId,
         postId as string,
         content,
+        parentId,
       );
       return res.status(201).json(result);
     } catch (error: any) {

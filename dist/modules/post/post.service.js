@@ -9,6 +9,7 @@ const user_model_1 = __importDefault(require("../../DB/model/user.model"));
 const notification_service_1 = __importDefault(require("../notification/notification.service"));
 const s3_service_1 = __importDefault(require("../S3/s3.service"));
 const comment_model_1 = require("../../DB/model/comment.model");
+const notification_model_1 = __importDefault(require("../../DB/model/notification.model"));
 class PostService {
     createPost = async (userId, data, file) => {
         if (file) {
@@ -86,6 +87,10 @@ class PostService {
         if (post.createdBy.toString() !== userId) {
             throw new Error("Unauthorized! You can only delete your own post.");
         }
+        const comments = await comment_model_1.Comment.find({ postId }).select("_id");
+        await notification_model_1.default.deleteMany({
+            commentId: { $in: comments.map((comment) => comment._id) },
+        });
         await post_model_1.Post.findByIdAndUpdate(postId, { isDeleted: true });
         await comment_model_1.Comment.deleteMany({ postId });
         return { message: "Post deleted successfully" };

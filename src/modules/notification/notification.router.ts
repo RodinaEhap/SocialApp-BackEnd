@@ -7,4 +7,5 @@ router.delete("/fcm-token", authMiddleware, notificationController.removeFcmToke
 router.get("/", authMiddleware, notificationController.getUserNotifications);
 router.patch("/read-all", authMiddleware, notificationController.markAllAsRead);
 router.patch("/:id/read", authMiddleware, notificationController.markAsRead);
+router.delete("/:id", authMiddleware, notificationController.deleteNotification);
 export default router;

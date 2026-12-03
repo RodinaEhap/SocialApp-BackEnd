@@ -44,23 +44,27 @@ class NotificationService {
         });
         return { message: "FCM Token removed successfully!" };
     }
-    async sendPushNotification(userId, tokens, title, body, data) {
+    async sendPushNotification(userId, tokens, title, body, data, comment) {
         await notification_model_1.default.create({
             userId,
+            recipientId: userId,
+            ...(comment
+                ? { senderId: comment.senderId, commentId: comment.commentId }
+                : {}),
             title,
             body,
             data: data || {},
         });
-        if (!tokens || tokens.length === 0)
+        if (tokens.length === 0)
             return null;
-        if (!initFirebase())
-            return null;
-        const messages = tokens.map((token) => ({
-            token,
-            notification: { title, body },
-            data: data || {},
-        }));
         try {
+            if (!initFirebase())
+                return null;
+            const messages = tokens.map((token) => ({
+                token,
+                notification: { title, body },
+                data: data || {},
+            }));
             const response = await (0, messaging_1.getMessaging)().sendEach(messages);
             if (response.failureCount > 0) {
                 const invalidTokens = [];
@@ -86,21 +90,49 @@ class NotificationService {
         }
     }
     async getUserNotifications(userId) {
-        const notifications = await notification_model_1.default.find({ userId }).sort({
-            createdAt: -1,
-        });
-        return notifications;
+        const [storedNotifications, unreadCount] = await Promise.all([
+            notification_model_1.default.find({ userId }).sort({ createdAt: -1 }).lean(),
+            notification_model_1.default.countDocuments({
+                userId,
+                $or: [
+                    { isSeen: false },
+                    { isSeen: { $exists: false }, isRead: false },
+                ],
+            }),
+        ]);
+        const notifications = storedNotifications.map((notification) => ({
+            ...notification,
+            recipientId: notification.recipientId ?? notification.userId,
+            isSeen: notification.isSeen ?? notification.isRead,
+        }));
+        return { notifications, unreadCount };
     }
     async markAsRead(notificationId, userId) {
-        const notification = await notification_model_1.default.findOneAndUpdate({ _id: notificationId, userId }, { isRead: true }, { returnDocument: "after" });
+        const notification = await notification_model_1.default.findOneAndUpdate({ _id: notificationId, userId }, { isRead: true, isSeen: true }, { returnDocument: "after" });
         if (!notification) {
             throw new Error("Notification not found!!!!!");
         }
         return notification;
     }
     async markAllAsRead(userId) {
-        await notification_model_1.default.updateMany({ userId, isRead: false }, { isRead: true });
-        return { message: "All notifications marked as read!" };
+        await notification_model_1.default.updateMany({
+            userId,
+            $or: [
+                { isSeen: false },
+                { isSeen: { $exists: false }, isRead: false },
+            ],
+        }, { isRead: true, isSeen: true });
+        return { message: "All notifications marked as seen!" };
+    }
+    async deleteNotification(notificationId, userId) {
+        const notification = await notification_model_1.default.findOneAndDelete({
+            _id: notificationId,
+            userId,
+        });
+        if (!notification) {
+            throw new Error("Notification not found!!!!!");
+        }
+        return { message: "Notification deleted successfully!" };
     }
 }
 exports.NotificationService = NotificationService;
