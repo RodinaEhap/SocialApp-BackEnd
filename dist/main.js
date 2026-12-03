@@ -13,6 +13,7 @@ const middleware_1 = require("./middleware");
 const asset_router_1 = __importDefault(require("./modules/asset/asset.router"));
 const post_router_1 = __importDefault(require("./modules/post/post.router"));
 const comment_router_1 = __importDefault(require("./modules/comment/comment.router"));
+const graphql_router_1 = __importDefault(require("./modules/graphql/graphql.router"));
 const app = (0, express_1.default)();
 const port = process.env.PORT || 3000;
 app.use(express_1.default.json());
@@ -22,6 +23,7 @@ app.use("/api/notifications", notification_router_1.default);
 app.use("/api/assets", asset_router_1.default);
 app.use("/api/posts", post_router_1.default);
 app.use("/api/comments", comment_router_1.default);
+app.use("/graphql", graphql_router_1.default);
 app.get("/", (req, res) => {
     res.json({ message: "Server is running successfully!" });
 });

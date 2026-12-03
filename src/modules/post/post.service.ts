@@ -3,6 +3,7 @@ import User from "../../DB/model/user.model";
 import notificationService from "../notification/notification.service";
 import s3Service from "../S3/s3.service";
 import { Comment } from "../../DB/model/comment.model";
+import Notification from "../../DB/model/notification.model";
 export class PostService {
   createPost = async (
     userId: string,
@@ -93,6 +94,10 @@ export class PostService {
     if (post.createdBy.toString() !== userId) {
       throw new Error("Unauthorized! You can only delete your own post.");
     }
+    const comments = await Comment.find({ postId }).select("_id");
+    await Notification.deleteMany({
+      commentId: { $in: comments.map((comment) => comment._id) },
+    });
     await Post.findByIdAndUpdate(postId, { isDeleted: true });
     await Comment.deleteMany({ postId });
     return { message: "Post deleted successfully" };

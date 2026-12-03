@@ -7,6 +7,7 @@ const express_1 = require("express");
 const comment_controller_1 = __importDefault(require("./comment.controller"));
 const middleware_1 = require("../../middleware");
 const router = (0, express_1.Router)({ mergeParams: true });
+router.post("/", middleware_1.authMiddleware, comment_controller_1.default.createComment);
 router.post("/:postId/comments", middleware_1.authMiddleware, comment_controller_1.default.createComment);
 router.get("/:postId/comments", middleware_1.authMiddleware, comment_controller_1.default.getPostComments);
 router.get("/:commentId", middleware_1.authMiddleware, comment_controller_1.default.getSingleComment);

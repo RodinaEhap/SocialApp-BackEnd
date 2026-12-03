@@ -51,7 +51,11 @@ class NotificationController {
                 return res.status(401).json({ message: "Unauthorized!!!!!" });
             }
             const result = await notification_service_1.default.getUserNotifications(userId);
-            return res.status(200).json({ message: "Success", result });
+            return res.status(200).json({
+                message: "Success",
+                result: result.notifications,
+                unreadCount: result.unreadCount,
+            });
         }
         catch (error) {
             return res
@@ -82,6 +86,21 @@ class NotificationController {
                 return res.status(401).json({ message: "Unauthorized!!!!!" });
             }
             const result = await notification_service_1.default.markAllAsRead(userId);
+            return res.status(200).json({ message: "Success", result });
+        }
+        catch (error) {
+            return res
+                .status(400)
+                .json({ message: error.message || "Something went wrong!" });
+        }
+    };
+    deleteNotification = async (req, res) => {
+        try {
+            const userId = req.user?.userId;
+            if (!userId) {
+                return res.status(401).json({ message: "Unauthorized!!!!!" });
+            }
+            const result = await notification_service_1.default.deleteNotification(req.params.id, userId);
             return res.status(200).json({ message: "Success", result });
         }
         catch (error) {

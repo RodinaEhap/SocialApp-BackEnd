@@ -7,6 +7,10 @@ import notificationService from "../notification/notification.service";
 import { getRequiredEnv } from "../../common/utlis/environment";
 import { sendEmail } from "../../common/utlis/send-email";
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+const isMissingEmailConfiguration = (error: unknown) =>
+  error instanceof Error &&
+  (error.message === "Missing required environment variable: EMAIL_USER" ||
+    error.message === "Missing required environment variable: EMAIL_PASS");
 export class AuthenticationService {
   constructor() {}
   resendConfirmEmail = async (data: { email: string }) => {
@@ -29,7 +33,6 @@ export class AuthenticationService {
     return { message: "Confirmation OTP sent successfully" };
   };
   signup = async (data: ISignupDto) => {
-    console.log("FULL DATA RECEIVED IN SERVICE:", data);
     const username = data.username || data.email?.split("@")[0] || "User";
 
     const existingUser = await User.findOne({ email: data.email });
@@ -47,16 +50,26 @@ export class AuthenticationService {
       confirmEmail: false,
     })) as any;
 
-    await sendEmail({
-      to: data.email,
-      subject: "Confirm your SocialApp account",
-      html: `<h2>SocialApp Email Confirmation</h2><p>Your OTP code is: <strong>${otp}</strong></p>`,
-    });
+    let emailSent = true;
+    try {
+      await sendEmail({
+        to: data.email,
+        subject: "Confirm your SocialApp account",
+        html: `<h2>SocialApp Email Confirmation</h2><p>Your OTP code is: <strong>${otp}</strong></p>`,
+      });
+    } catch (error) {
+      if (!isMissingEmailConfiguration(error)) {
+        throw error;
+      }
+      emailSent = false;
+    }
 
     return {
-      message:
-        "User registered successfully. Please check your email/OTP to confirm.",
+      message: emailSent
+        ? "User registered successfully. Please check your email to confirm."
+        : "User saved, but the confirmation email was not sent because email settings are missing.",
       userId: newUser._id,
+      emailSent,
     };
   };
   confirmEmail = async (data: { email: string; otp: string }) => {

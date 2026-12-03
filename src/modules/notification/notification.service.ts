@@ -52,22 +52,27 @@ export class NotificationService {
     title: string,
     body: string,
     data?: Record<string, string>,
+    comment?: { senderId: string; commentId: string },
   ) {
     await Notification.create({
       userId,
+      recipientId: userId,
+      ...(comment
+        ? { senderId: comment.senderId, commentId: comment.commentId }
+        : {}),
       title,
       body,
       data: data || {},
     });
-    if (!tokens || tokens.length === 0) return null;
-    if (!initFirebase()) return null;
-    const messages: Message[] = tokens.map((token) => ({
-      token,
-      notification: { title, body },
-      data: data || {},
-    }));
+    if (tokens.length === 0) return null;
 
     try {
+      if (!initFirebase()) return null;
+      const messages: Message[] = tokens.map((token) => ({
+        token,
+        notification: { title, body },
+        data: data || {},
+      }));
       const response = await getMessaging().sendEach(messages);
       if (response.failureCount > 0) {
         const invalidTokens: string[] = [];
@@ -94,15 +99,27 @@ export class NotificationService {
     }
   }
   async getUserNotifications(userId: string) {
-    const notifications = await Notification.find({ userId }).sort({
-      createdAt: -1,
-    });
-    return notifications;
+    const [storedNotifications, unreadCount] = await Promise.all([
+      Notification.find({ userId }).sort({ createdAt: -1 }).lean(),
+      Notification.countDocuments({
+        userId,
+        $or: [
+          { isSeen: false },
+          { isSeen: { $exists: false }, isRead: false },
+        ],
+      }),
+    ]);
+    const notifications = storedNotifications.map((notification) => ({
+      ...notification,
+      recipientId: notification.recipientId ?? notification.userId,
+      isSeen: notification.isSeen ?? notification.isRead,
+    }));
+    return { notifications, unreadCount };
   }
   async markAsRead(notificationId: string, userId: string) {
     const notification = await Notification.findOneAndUpdate(
       { _id: notificationId, userId },
-      { isRead: true },
+      { isRead: true, isSeen: true },
       { returnDocument: "after" },
     );
     if (!notification) {
@@ -111,8 +128,27 @@ export class NotificationService {
     return notification;
   }
   async markAllAsRead(userId: string) {
-    await Notification.updateMany({ userId, isRead: false }, { isRead: true });
-    return { message: "All notifications marked as read!" };
+    await Notification.updateMany(
+      {
+        userId,
+        $or: [
+          { isSeen: false },
+          { isSeen: { $exists: false }, isRead: false },
+        ],
+      },
+      { isRead: true, isSeen: true },
+    );
+    return { message: "All notifications marked as seen!" };
+  }
+  async deleteNotification(notificationId: string, userId: string) {
+    const notification = await Notification.findOneAndDelete({
+      _id: notificationId,
+      userId,
+    });
+    if (!notification) {
+      throw new Error("Notification not found!!!!!");
+    }
+    return { message: "Notification deleted successfully!" };
   }
 }
 export default new NotificationService();
