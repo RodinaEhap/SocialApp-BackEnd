@@ -40,7 +40,29 @@ exports.GraphQLController = void 0;
 const graphql_1 = require("graphql");
 const graphql_schema_1 = __importDefault(require("./graphql.schema"));
 const graphql_resolver_1 = __importStar(require("./graphql.resolver"));
+const middleware_1 = require("../../middleware");
 class GraphQLController {
+    createContext = async (req) => {
+        const context = {};
+        const authHeader = req.headers.authorization;
+        if (!authHeader?.startsWith("Bearer ")) {
+            context.authError = "Authentication required";
+            return context;
+        }
+        const token = authHeader.split(" ")[1];
+        if (!token) {
+            context.authError = "Authentication required";
+            return context;
+        }
+        try {
+            const decoded = await (0, middleware_1.verifyAuthToken)(token);
+            context.userId = decoded.userId;
+        }
+        catch {
+            context.authError = "Invalid or expired token";
+        }
+        return context;
+    };
     execute = async (req, res) => {
         const { query, variables, operationName } = req.body || {};
         if (typeof query !== "string") {
@@ -48,7 +70,7 @@ class GraphQLController {
                 .status(400)
                 .json({ errors: [{ message: "GraphQL query is required." }] });
         }
-        const context = { userId: req.user.userId };
+        const context = await this.createContext(req);
         const result = await (0, graphql_1.graphql)({
             schema: graphql_schema_1.default,
             source: query,

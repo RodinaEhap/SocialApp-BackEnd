@@ -1,10 +1,10 @@
 {
   "info": {
     "_postman_id": "socialapp-complete-v4",
-    "name": "SocialApp - Complete Collection 4",
+    "name": "SocialApp - Complete Collection 5",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "52882823",
-    "description": "Complete SocialApp API requests. Version 4 adds the remaining Comment/Reply, Notification, and GraphQL requests."
+    "description": "Complete SocialApp API documentation for REST, GraphQL, and Socket.IO. Includes authentication, profiles, posts/feed, comments, notifications, assets, chat history, typing, and presence."
   },
   "item": [
     {
@@ -206,7 +206,8 @@
                 "auth",
                 "login"
               ]
-            }
+            },
+            "description": "Authentication endpoint: Login."
           },
           "response": []
         },
@@ -252,7 +253,8 @@
                 "auth",
                 "refresh-token"
               ]
-            }
+            },
+            "description": "Authentication endpoint: Refresh Token."
           },
           "response": []
         },
@@ -298,7 +300,8 @@
                 "auth",
                 "forgot-password"
               ]
-            }
+            },
+            "description": "Authentication endpoint: Forgot Password."
           },
           "response": []
         },
@@ -344,7 +347,8 @@
                 "auth",
                 "reset-password"
               ]
-            }
+            },
+            "description": "Authentication endpoint: Reset Password."
           },
           "response": []
         },
@@ -390,7 +394,8 @@
                 "auth",
                 "google-login"
               ]
-            }
+            },
+            "description": "Authentication endpoint: Google Login."
           },
           "response": []
         },
@@ -446,7 +451,8 @@
                 "auth",
                 "logout"
               ]
-            }
+            },
+            "description": "Authentication endpoint: Logout."
           },
           "response": []
         }
@@ -492,7 +498,8 @@
                 "users",
                 "profile"
               ]
-            }
+            },
+            "description": "User profile/account endpoint: Get Profile."
           },
           "response": []
         },
@@ -548,7 +555,8 @@
                 "users",
                 "update-profile"
               ]
-            }
+            },
+            "description": "User profile/account endpoint: Update Profile."
           },
           "response": []
         },
@@ -604,7 +612,8 @@
                 "users",
                 "change-password"
               ]
-            }
+            },
+            "description": "User profile/account endpoint: Change Password."
           },
           "response": []
         },
@@ -646,7 +655,8 @@
                 "follow",
                 "{{targetUserId}}"
               ]
-            }
+            },
+            "description": "User profile/account endpoint: Follow / Unfollow User."
           },
           "response": []
         },
@@ -693,7 +703,8 @@
                   "value": "Rodina"
                 }
               ]
-            }
+            },
+            "description": "User profile/account endpoint: Search Users."
           },
           "response": []
         },
@@ -734,7 +745,8 @@
                 "users",
                 "suggestions"
               ]
-            }
+            },
+            "description": "User profile/account endpoint: User Suggestions."
           },
           "response": []
         },
@@ -775,7 +787,8 @@
                 "users",
                 "privacy"
               ]
-            }
+            },
+            "description": "User profile/account endpoint: Privacy Control."
           },
           "response": []
         },
@@ -813,7 +826,8 @@
                 "users",
                 "profile-image"
               ]
-            }
+            },
+            "description": "User profile/account endpoint: Update Profile Image."
           },
           "response": []
         }
@@ -873,7 +887,8 @@
               "path": [
                 "posts"
               ]
-            }
+            },
+            "description": "Post/feed endpoint: Create Post."
           },
           "response": []
         },
@@ -913,7 +928,8 @@
               "path": [
                 "posts"
               ]
-            }
+            },
+            "description": "Post/feed endpoint: Get All Posts."
           },
           "response": []
         },
@@ -954,7 +970,8 @@
                 "posts",
                 "feed"
               ]
-            }
+            },
+            "description": "Post/feed endpoint: Get Feed Posts."
           },
           "response": []
         },
@@ -995,7 +1012,8 @@
                 "posts",
                 "{{postId}}"
               ]
-            }
+            },
+            "description": "Post/feed endpoint: Get Single Post."
           },
           "response": []
         },
@@ -1051,7 +1069,8 @@
                 "posts",
                 "{{postId}}"
               ]
-            }
+            },
+            "description": "Post/feed endpoint: Update Post."
           },
           "response": []
         },
@@ -1093,7 +1112,8 @@
                 "{{postId}}",
                 "like"
               ]
-            }
+            },
+            "description": "Post/feed endpoint: Like / Unlike Post."
           },
           "response": []
         },
@@ -1134,7 +1154,8 @@
                 "posts",
                 "{{postId}}"
               ]
-            }
+            },
+            "description": "Post/feed endpoint: Delete Post."
           },
           "response": []
         }
@@ -1196,7 +1217,8 @@
                 "{{postId}}",
                 "comments"
               ]
-            }
+            },
+            "description": "Comment/reply endpoint: Create Comment."
           },
           "response": []
         },
@@ -1238,7 +1260,8 @@
                 "{{postId}}",
                 "comments"
               ]
-            }
+            },
+            "description": "Comment/reply endpoint: Get Post Comments."
           },
           "response": []
         },
@@ -1279,7 +1302,8 @@
                 "comments",
                 "{{commentId}}"
               ]
-            }
+            },
+            "description": "Comment/reply endpoint: Get Single Comment."
           },
           "response": []
         },
@@ -1335,7 +1359,8 @@
                 "comments",
                 "{{commentId}}"
               ]
-            }
+            },
+            "description": "Comment/reply endpoint: Update Comment."
           },
           "response": []
         },
@@ -1376,7 +1401,8 @@
                 "comments",
                 "{{commentId}}"
               ]
-            }
+            },
+            "description": "Comment/reply endpoint: Delete Comment."
           },
           "response": []
         },
@@ -1487,7 +1513,8 @@
                 "notifications",
                 "fcm-token"
               ]
-            }
+            },
+            "description": "Notification endpoint: Save FCM Token."
           },
           "response": []
         },
@@ -1543,7 +1570,8 @@
                 "notifications",
                 "fcm-token"
               ]
-            }
+            },
+            "description": "Notification endpoint: Remove FCM Token."
           },
           "response": []
         },
@@ -1583,7 +1611,8 @@
               "path": [
                 "notifications"
               ]
-            }
+            },
+            "description": "Notification endpoint: Get User Notifications."
           },
           "response": []
         },
@@ -1625,7 +1654,8 @@
                 "{{notificationId}}",
                 "read"
               ]
-            }
+            },
+            "description": "Notification endpoint: Mark Notification As Read."
           },
           "response": []
         },
@@ -1666,7 +1696,8 @@
                 "notifications",
                 "read-all"
               ]
-            }
+            },
+            "description": "Notification endpoint: Mark All Notifications As Read."
           },
           "response": []
         },
@@ -1744,7 +1775,8 @@
                 "assets",
                 "upload"
               ]
-            }
+            },
+            "description": "Asset endpoint: Upload Single Asset."
           },
           "response": []
         },
@@ -1800,7 +1832,8 @@
                 "assets",
                 "presigned-upload"
               ]
-            }
+            },
+            "description": "Asset endpoint: Presigned Upload."
           },
           "response": []
         },
@@ -1847,7 +1880,8 @@
                   "value": "{{fileKey}}"
                 }
               ]
-            }
+            },
+            "description": "Asset endpoint: Presigned Download."
           },
           "response": []
         },
@@ -1902,7 +1936,8 @@
               "path": [
                 "assets"
               ]
-            }
+            },
+            "description": "Asset endpoint: Delete Asset."
           },
           "response": []
         }
@@ -2072,12 +2107,376 @@
                   }
                 }
               ]
+            },
+            {
+              "name": "Get Profile",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('GraphQL returns data without errors', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const responseBody = pm.response.json();",
+                      "    pm.expect(responseBody.errors).to.be.undefined;",
+                      "    pm.expect(responseBody.data).to.be.an('object');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{graphqlUrl}}"
+                },
+                "description": "Returns the authenticated user's profile.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"query Profile { profile { id username email phone profileImage isPrivate followersCount followingCount createdAt } }\",\n  \"variables\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Single Post",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('GraphQL returns data without errors', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const responseBody = pm.response.json();",
+                      "    pm.expect(responseBody.errors).to.be.undefined;",
+                      "    pm.expect(responseBody.data).to.be.an('object');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{graphqlUrl}}"
+                },
+                "description": "Returns one post by postId.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"query Post($post_id: ID!) { post(post_id: $post_id) { id content image createdBy { id username email profileImage } likesCount createdAt } }\",\n  \"variables\": {\n    \"post_id\": \"{{postId}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Posts",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('GraphQL returns data without errors', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const responseBody = pm.response.json();",
+                      "    pm.expect(responseBody.errors).to.be.undefined;",
+                      "    pm.expect(responseBody.data).to.be.an('object');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{graphqlUrl}}"
+                },
+                "description": "Returns all posts.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"query Posts { posts { id content image createdBy { id username email profileImage } likesCount createdAt } }\",\n  \"variables\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Feed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('GraphQL returns data without errors', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const responseBody = pm.response.json();",
+                      "    pm.expect(responseBody.errors).to.be.undefined;",
+                      "    pm.expect(responseBody.data).to.be.an('object');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{graphqlUrl}}"
+                },
+                "description": "Returns posts from the authenticated user and followed users.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"query Feed { feed { id content image createdBy { id username email profileImage } likesCount createdAt } }\",\n  \"variables\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Chat History",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('GraphQL returns data without errors', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const responseBody = pm.response.json();",
+                      "    pm.expect(responseBody.errors).to.be.undefined;",
+                      "    pm.expect(responseBody.data).to.be.an('object');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{graphqlUrl}}"
+                },
+                "description": "Returns saved direct messages between the authenticated user and receiverId.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"query ChatHistory($receiver_id: ID!, $limit: Int) { chatHistory(input: { receiver_id: $receiver_id, limit: $limit }) { id senderId receiverId content createdAt } }\",\n  \"variables\": {\n    \"receiver_id\": \"{{receiverId}}\",\n    \"limit\": \"{{chatLimit}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Auth Required Error",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('GraphQL returns data without errors', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const responseBody = pm.response.json();",
+                      "    pm.expect(responseBody.errors).to.be.undefined;",
+                      "    pm.expect(responseBody.data).to.be.an('object');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{graphqlUrl}}"
+                },
+                "description": "Tests the GraphQL authentication error when no bearer token is sent.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"query Profile { profile { id username } }\",\n  \"variables\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
             }
           ]
         },
         {
           "name": "Mutations",
           "item": [
+            {
+              "name": "Update Profile",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('GraphQL returns data without errors', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const responseBody = pm.response.json();",
+                      "    pm.expect(responseBody.errors).to.be.undefined;",
+                      "    pm.expect(responseBody.data).to.be.an('object');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{graphqlUrl}}"
+                },
+                "description": "Updates the authenticated user's profile.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"mutation UpdateProfile($input: UpdateProfileInput!) { updateProfile(input: $input) { id username email phone profileImage isPrivate followersCount followingCount createdAt } }\",\n  \"variables\": {\n    \"input\": {\n      \"username\": \"Updated Username\",\n      \"phone\": \"{{phone}}\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
             {
               "name": "Create Comment",
               "request": {
@@ -2452,6 +2851,163 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Socket.IO",
+      "description": "Tests Socket.IO authentication, direct messaging, typing, and presence.",
+      "item": [
+        {
+          "name": "Connect and Authenticate",
+          "request": {
+            "method": "SOCKETIO",
+            "protocol": "socketio",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{socketUrl}}"
+            },
+            "description": "Connects to the Socket.IO server and sends the JWT in handshake auth.",
+            "socketio": {
+              "handshakeAuth": {
+                "token": "{{accessToken}}"
+              },
+              "event": "connect",
+              "data": {
+                "token": "{{accessToken}}"
+              },
+              "listenEvents": [
+                "user_online",
+                "user_offline"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"connect\",\n  \"data\": {\n    \"token\": \"{{accessToken}}\"\n  },\n  \"listenEvents\": [\n    \"user_online\",\n    \"user_offline\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "SOCKETIO",
+            "protocol": "socketio",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{socketUrl}}"
+            },
+            "description": "Sends send_message to the server. The server saves it and emits new_message only to user:<receiverId>.",
+            "socketio": {
+              "handshakeAuth": {
+                "token": "{{accessToken}}"
+              },
+              "event": "send_message",
+              "data": {
+                "receiverId": "{{receiverId}}",
+                "content": "Hello from Postman"
+              },
+              "listenEvents": [
+                "new_message"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"send_message\",\n  \"data\": {\n    \"receiverId\": \"{{receiverId}}\",\n    \"content\": \"Hello from Postman\"\n  },\n  \"listenEvents\": [\n    \"new_message\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Typing",
+          "request": {
+            "method": "SOCKETIO",
+            "protocol": "socketio",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{socketUrl}}"
+            },
+            "description": "Sends typing and the server forwards user_typing to user:<receiverId>.",
+            "socketio": {
+              "handshakeAuth": {
+                "token": "{{accessToken}}"
+              },
+              "event": "typing",
+              "data": {
+                "receiverId": "{{receiverId}}"
+              },
+              "listenEvents": [
+                "user_typing"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"typing\",\n  \"data\": {\n    \"receiverId\": \"{{receiverId}}\"\n  },\n  \"listenEvents\": [\n    \"user_typing\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listen to Chat Events",
+          "request": {
+            "method": "SOCKETIO",
+            "protocol": "socketio",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{socketUrl}}"
+            },
+            "description": "Listen for new_message, user_typing, user_online, and user_offline.",
+            "socketio": {
+              "handshakeAuth": {
+                "token": "{{accessToken}}"
+              },
+              "event": "listen",
+              "data": {},
+              "listenEvents": [
+                "new_message",
+                "user_typing",
+                "user_online",
+                "user_offline"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"listen\",\n  \"data\": {},\n  \"listenEvents\": [\n    \"new_message\",\n    \"user_typing\",\n    \"user_online\",\n    \"user_offline\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
@@ -2566,6 +3122,24 @@
       "key": "parentCommentId",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "socketUrl",
+      "value": "ws://localhost:3000",
+      "type": "string",
+      "description": "Socket.IO server URL. Use ws:// for local development."
+    },
+    {
+      "key": "receiverId",
+      "value": "",
+      "type": "string",
+      "description": "MongoDB user ID of the user receiving the Socket.IO message."
+    },
+    {
+      "key": "chatLimit",
+      "value": "50",
+      "type": "string",
+      "description": "Maximum number of messages returned by GraphQL chatHistory."
     }
   ]
 }
