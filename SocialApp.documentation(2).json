@@ -2360,7 +2360,7 @@
                 "url": {
                   "raw": "{{graphqlUrl}}"
                 },
-                "description": "Returns saved direct messages between the authenticated user and receiverId.",
+                "description": "Returns the latest messages between the authenticated user and receiverId, limited by chatLimit. Messages are returned in chronological order (oldest to newest).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"query\": \"query ChatHistory($receiver_id: ID!, $limit: Int) { chatHistory(input: { receiver_id: $receiver_id, limit: $limit }) { id senderId receiverId content createdAt } }\",\n  \"variables\": {\n    \"receiver_id\": \"{{receiverId}}\",\n    \"limit\": \"{{chatLimit}}\"\n  }\n}",
@@ -2868,7 +2868,7 @@
             "url": {
               "raw": "{{socketUrl}}"
             },
-            "description": "Connects to the Socket.IO server and sends the JWT in handshake auth.",
+            "description": "Connects to the Socket.IO server and sends the JWT in handshake auth. user_offline is emitted only when the user's last active socket disconnects.",
             "socketio": {
               "handshakeAuth": {
                 "token": "{{accessToken}}"
@@ -2981,7 +2981,7 @@
             "url": {
               "raw": "{{socketUrl}}"
             },
-            "description": "Listen for new_message, user_typing, user_online, and user_offline.",
+            "description": "Listen for new_message, user_typing, user_online, and user_offline. user_offline is emitted only when the user's last active socket disconnects.",
             "socketio": {
               "handshakeAuth": {
                 "token": "{{accessToken}}"
@@ -3139,7 +3139,7 @@
       "key": "chatLimit",
       "value": "50",
       "type": "string",
-      "description": "Maximum number of messages returned by GraphQL chatHistory."
+      "description": "Maximum number of latest messages returned by GraphQL chatHistory."
     }
   ]
 }

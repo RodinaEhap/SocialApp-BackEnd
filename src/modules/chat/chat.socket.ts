@@ -65,7 +65,11 @@ export const initializeChatSocket = (httpServer: HttpServer) => {
     });
 
     socket.on("disconnect", () => {
-      io.emit("user_offline", { userId });
+      const roomName = `user:${userId}`;
+      const remainingSockets = io.sockets.adapter.rooms.get(roomName)?.size ?? 0;
+      if (remainingSockets === 0) {
+        io.emit("user_offline", { userId });
+      }
     });
   });
 

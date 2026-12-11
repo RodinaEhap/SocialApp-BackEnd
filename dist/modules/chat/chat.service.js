@@ -38,14 +38,15 @@ class ChatService {
         if (limit < 1 || limit > 100) {
             throw new Error("Limit must be between 1 and 100!");
         }
-        return await message_model_1.Message.find({
+        const messages = await message_model_1.Message.find({
             $or: [
                 { senderId: userId, receiverId },
                 { senderId: receiverId, receiverId: userId },
             ],
         })
-            .sort({ createdAt: 1 })
+            .sort({ createdAt: -1 })
             .limit(limit);
+        return messages.reverse();
     };
 }
 exports.ChatService = ChatService;
